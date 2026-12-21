@@ -159,6 +159,7 @@
                     <button type="button" class="location-filter-btn active" data-location="wentworthville">Wentworthville</button>
                     <button type="button" class="location-filter-btn" data-location="quakers-hill">Quakers Hill / The Ponds</button>
                     <button type="button" class="location-filter-btn" data-location="the-ponds">The Ponds</button>
+                    <button type="button" class="location-filter-btn" data-location="seven-hills">Seven Hills</button>
                 </div>
             </div>
 
@@ -192,6 +193,11 @@
                             <span class="material-symbols-outlined text-primary">location_on</span>
                             <span class="fw-semibold">Wentworthville</span>
                         </a>
+                        <div
+                            class="text-white bg-white bg-opacity-10 rounded-3 px-4 py-3 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">location_on</span>
+                            <span class="fw-semibold">Seven Hills</span>
+                        </div>
                     </div>
                 </div>
 
@@ -417,6 +423,24 @@
                         location: 'The Ponds'
                     }
                 ]
+            },
+            {
+                id: 'seven-hills',
+                name: 'Seven Hills',
+                subtitle: 'Weekday Classes',
+                mapUrl: '',
+                batches: [
+                    {
+                        title: 'Beginner Kids',
+                        style: 'Beginners',
+                        badgeClass: 'bg-orange-subtle text-orange',
+                        image: 'assets/5-7yrs.jpeg',
+                        imagePos: 'center top',
+                        description: 'Fun, foundational dance sessions building rhythm, coordination, and stage confidence for beginner kids.',
+                        time: 'Tuesday • 7:00 pm',
+                        location: 'Seven Hills'
+                    }
+                ]
             }
         ];
 
@@ -436,11 +460,12 @@
                                 <span class="text-secondary small">${group.subtitle}</span>
                             </div>
                         </div>
+                        ${group.mapUrl ? `
                         <a href="${group.mapUrl}" target="_blank" rel="noopener noreferrer"
                             class="text-decoration-none text-secondary small fw-medium hover-primary d-inline-flex align-items-center gap-1">
                             <span class="material-symbols-outlined fs-6" aria-hidden="true">map</span>
                             View Location
-                        </a>
+                        </a>` : ''}
                     </div>
 
                     <div class="row g-4">
